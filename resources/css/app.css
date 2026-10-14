@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+:root{
+    --paper:#FAF8F3;
+    --paper-2:#FFFFFF;
+    --ink:#131313;
+    --muted:#8A8986;
+    --muted-2:#5A5A59;
+    --line:#E9E5DD;
+    --line-2:#DDD8CF;
+}
+
+*{text-rendering:optimizeLegibility}
+body{background:var(--paper);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-0.015em}
+a{color:inherit}
+::selection{background:#131313;color:#fff}
+
+.site-nav{background:rgba(250,248,243,.85);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.site-nav .brand{font-size:14px;letter-spacing:-.04em;font-weight:750;line-height:1}
+.site-nav .brand span{font-weight:500;color:var(--muted)}
+.nav-link{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted-2)!important;padding:.6rem .75rem!important;border-bottom:1.5px solid transparent;margin-bottom:-1px}
+.nav-link:hover{color:var(--ink)!important}
+.nav-link.active{color:var(--ink)!important;border-bottom-color:var(--ink)}
+.navbar-toggler{border:1px solid var(--line);border-radius:8px}
+
+.label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.rule{height:1px;background:var(--line)}
+.rule-strong{height:1px;background:var(--ink);opacity:.12}
+
+.card{border:1px solid var(--line);border-radius:14px;background:var(--paper-2);box-shadow:none}
+.card:hover{border-color:var(--line-2)}
+
+.btn{border-radius:999px;font-size:13px;letter-spacing:.02em;font-weight:600;padding:.55rem 1.1rem;border-width:1.2px}
+.btn-primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-primary:hover{background:#000;border-color:#000}
+.btn-dark{background:var(--ink);border-color:var(--ink)}
+.btn-outline-dark{border-color:var(--ink);color:var(--ink)}
+.btn-outline-dark:hover{background:var(--ink);color:#fff}
+.btn-ghost{border-color:var(--line);background:#fff;color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+
+.form-control,.form-select{border:1px solid var(--line);border-radius:10px;padding:.62rem .85rem;font-size:14px;background:#fff}
+.form-control:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(19,19,19,.08)}
+.form-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted-2)}
+
+.prose{line-height:1.75;color:#2B2B2B}
+.prose p{margin-bottom:1.1em}
+
+.pagination .page-link{border:1px solid var(--line);color:var(--ink);border-radius:999px!important;margin:0 3px;font-size:13px}
+.pagination .page-item.active .page-link{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.badge-kategori{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--muted-2);padding:.3rem .55rem;border-radius:999px}
