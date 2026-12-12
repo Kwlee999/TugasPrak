@@ -13,7 +13,7 @@
     </div>
 
     <div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff">
-        <img id="berita-img" src="{{ asset('image/' . $berita->gambar) }}" alt="{{ $berita->judul }}" title="Klik untuk memperbesar" style="width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;background:#EDE8E0;cursor:zoom-in" onerror="this.style.display='none'">
+        <img id="berita-img" src="{{ $berita->gambar_url }}" alt="{{ $berita->judul }}" title="Klik untuk memperbesar" style="width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;background:#EDE8E0;cursor:zoom-in" onerror="this.style.display='none'">
         <div style="text-align:center;font-size:11px;letter-spacing:.06em;color:var(--muted);padding:6px 0 8px">Klik foto untuk memperbesar & adjust</div>
     </div>
     <div id="imgLightbox" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,15,15,.92);align-items:center;justify-content:center;padding:24px">
@@ -23,7 +23,7 @@
             <button onclick="zoomLb(-0.2)" style="background:#fff;border:1px solid #ddd;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer">−</button>
             <button onclick="resetLb()" style="background:#fff;border:1px solid #ddd;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer">Reset</button>
         </div>
-        <img id="lbImg" src="{{ asset('image/' . $berita->gambar) }}" alt="{{ $berita->judul }}" style="max-width:min(92vw,1100px);max-height:86vh;object-fit:contain;transition:transform .15s;cursor:grab;user-select:none">
+        <img id="lbImg" src="{{ $berita->gambar_url }}" alt="{{ $berita->judul }}" style="max-width:min(92vw,1100px);max-height:86vh;object-fit:contain;transition:transform .15s;cursor:grab;user-select:none">
         <div style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#aaa;font-size:11px;letter-spacing:.06em;text-align:center">Scroll untuk zoom · drag untuk geser · klik area gelap / Esc untuk tutup</div>
     </div>
     <script>

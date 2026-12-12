@@ -4,12 +4,28 @@ Website profil + modul berita dinamis berbasis **Laravel 13** untuk menampilkan 
 
 ## Fitur
 
-- **Beranda** (`/`) — hero + CTA ke berita merchant
-- **Profil** (`/profil`) & **Proyek** (`/proyek`) — halaman statis
+- **Beranda** (`/`) — hero + CTA ke berita merchant + berita terbaru dari database
+- **Profil** (`/profil`) — dinamis dari tabel `profil_perusahaans` (fallback teks statis bila kosong)
+- **Layanan** (`/proyek`) — dinamis dari tabel `layanans` (fallback 3 layanan statis bila kosong)
+- **Galeri** (`/galeri`) — dinamis dari tabel `galeris`
 - **Modul Berita** — dinamis dari database:
   - `GET /berita` — daftar berita, paginasi 6/card, empty state
   - `GET /berita/{slug}` — detail berita (judul, kategori, penulis, tanggal, gambar, isi)
   - **Lightbox foto**: klik gambar di halaman baca untuk memperbesar — zoom (scroll / tombol +/−), drag untuk geser, reset, tutup via klik backdrop / tombol × / Esc, double-click reset
+
+### Halaman Administrator (`/admin`)
+
+- **Login/Logout manual** (`/login`, `POST /logout`) — tanpa Breeze/Jetstream/Fortify/package auth lain. Password diverifikasi dengan `Hash::check()`, status login disimpan di **Session Laravel** (`user_id`, `user_name`, `user_email`), dan halaman admin dilindungi **middleware `admin`** (`App\Http\Middleware\AdminAuth`, terdaftar di `bootstrap/app.php`).
+- **Dashboard** (`/admin`) — ringkasan jumlah berita, profil, layanan, galeri + berita terbaru + menu pengelolaan.
+- **CRUD** (semua form tervalidasi Laravel `$request->validate()`, error ditampilkan per-field):
+  - Artikel/Berita (`admin.berita.*`) — upload gambar wajib (JPG/PNG/WebP ≤ 2 MB) ke `public/uploads/berita/`, slug otomatis unik.
+  - Profil Perusahaan (`admin.profil.*`) — upload logo opsional ke `public/uploads/profil/`.
+  - Produk/Layanan (`admin.layanan.*`) — upload gambar opsional ke `public/uploads/layanan/`.
+  - Galeri (`admin.galeri.*`) — upload foto wajib ke `public/uploads/galeri/`.
+- **Report PDF** — `GET /admin/berita/export-pdf` men-generate `laporan-berita.pdf` (DomPDF/barryvdh) dari data berita.
+- **Akun demo** (dari `AdminSeeder`): `admin@example.com` / `admin123` (password tersimpan ter-hash bcrypt).
+
+Jalur demo video: Login → Dashboard → Tambah/Ubah/Hapus Berita (upload gambar) → Cetak Report PDF → Logout.
 
 ## Tech Stack
 
@@ -17,7 +33,7 @@ Website profil + modul berita dinamis berbasis **Laravel 13** untuk menampilkan 
 |---|---|
 | Backend | PHP 8.3, Laravel 13.17 |
 | Frontend | Vite 8, Tailwind CSS 4 (`@tailwindcss/vite`), Bootstrap 5.3, Vanilla JS (lightbox) |
-| Database | SQLite (default, `database/database.sqlite`) — mudah ganti ke MySQL |
+| Database | MySQL `db_prak002_dev` (Laragon, `.env`) — dump: `db_prak002_dev.sql` di root repo |
 | Tools | Composer, npm, Laravel Pint, PHPUnit 12 |
 
 ## Struktur Proyek
@@ -101,11 +117,17 @@ composer dev           # jalankan Vite + server sekaligus (jika script tersedia)
 
 | Method | URI | Name | Handler |
 |---|---|---|---|
-| GET | `/` | `beranda` | `view('pages.beranda')` |
-| GET | `/profil` | `profil` | `view('pages.profil')` |
-| GET | `/proyek` | `proyek` | `view('pages.proyek')` |
+| GET | `/` | `beranda` | view + berita terbaru |
+| GET | `/profil` | `profil` | view + `ProfilPerusahaan::first()` |
+| GET | `/proyek` | `proyek` | view + semua `Layanan` |
+| GET | `/galeri` | `galeri` | view + `Galeri::paginate(9)` |
 | GET | `/berita` | `berita.index` | `BeritaController@index` |
 | GET | `/berita/{slug}` | `berita.show` | `BeritaController@show` |
+| GET/POST | `/login` | `login`, `login.process` | `AuthController` (manual, session) |
+| POST | `/logout` | `logout` | `AuthController@logout` |
+| GET | `/admin` | `admin.dashboard` | `Admin\DashboardController` (middleware `admin`) |
+| GET | `/admin/berita/export-pdf` | `admin.berita.export-pdf` | DomPDF laporan berita |
+| resource | `/admin/berita`, `/admin/profil`, `/admin/layanan`, `/admin/galeri` | `admin.*` | CRUD admin + upload + validasi |
 
 ## Database
 
@@ -123,6 +145,10 @@ composer dev           # jalankan Vite + server sekaligus (jika script tersedia)
 | created_at / updated_at | timestamps | |
 
 **Seeder** (`BeritaSeeder`) mengisi 3 data contoh (Iklan Gambar, Iklan Pencarian, Fitur Baru GrabMerchant) dengan truncate aman.
+
+**Tabel lain (CRUD admin):** `profil_perusahaans` (nama_perusahaan, deskripsi, visi, misi, alamat, email, telepon, logo), `layanans` (nama, kategori, deskripsi, harga, target, output, gambar), `galeris` (judul, keterangan, gambar, tanggal), `users` (akun admin, password bcrypt via `Hash::make`).
+
+**Import database cepat:** buat database MySQL `db_prak002_dev`, lalu import file `db_prak002_dev.sql` (phpMyAdmin / CLI), sesuaikan `DB_*` di `.env`, dan login dengan akun demo di atas. Alternatif tanpa SQL: `php artisan migrate --seed`.
 
 ## Modul Berita — Lightbox
 

@@ -26,9 +26,16 @@ a{color:inherit}
 .site-nav{background:rgba(250,248,243,.85);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
 .site-nav .brand{font-size:14px;letter-spacing:-.04em;font-weight:750;line-height:1}
 .site-nav .brand span{font-weight:500;color:var(--muted)}
-.nav-link{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted-2)!important;padding:.6rem .75rem!important;border-bottom:1.5px solid transparent;margin-bottom:-1px}
-.nav-link:hover{color:var(--ink)!important}
-.nav-link.active{color:var(--ink)!important;border-bottom-color:var(--ink)}
+.site-nav .nav-link{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted-2)!important;padding:.55rem .8rem!important;border-radius:999px;white-space:nowrap;transition:background .15s ease,color .15s ease}
+.site-nav .nav-link:hover{background:#EFEAE0;color:var(--ink)!important}
+.site-nav .nav-link.active{background:#ECE6D8;color:var(--ink)!important}
+.nav-divider{width:1px;height:24px;background:var(--line-2);flex-shrink:0}
+.nav-cta{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff!important;text-decoration:none;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:.55rem 1.05rem;border-radius:999px;border:1.2px solid var(--ink);white-space:nowrap;transition:background .15s ease,border-color .15s ease}
+.nav-cta:hover{background:#000;border-color:#000;color:#fff!important}
+.nav-user{font-size:12.5px;color:var(--muted-2);font-weight:600;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-user::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#43A047;margin-right:7px;vertical-align:1px}
+.nav-mobile{gap:2px}
+.nav-mobile .nav-link{padding:.72rem .9rem!important;border-radius:10px}
 .navbar-toggler{border:1px solid var(--line);border-radius:8px}
 
 .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}

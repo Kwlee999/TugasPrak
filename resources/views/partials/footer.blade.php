@@ -12,6 +12,12 @@
                     <a class="text-decoration-none" style="color:var(--muted-2)" href="{{ route('profil') }}">Profil Kerja</a>
                     <a class="text-decoration-none" style="color:var(--muted-2)" href="{{ route('proyek') }}">Layanan</a>
                     <a class="text-decoration-none" style="color:var(--muted-2)" href="{{ route('berita.index') }}">Modul Berita</a>
+                    <a class="text-decoration-none" style="color:var(--muted-2)" href="{{ route('galeri') }}">Galeri</a>
+                    @if(session()->has('user_id'))
+                        <a class="text-decoration-none" style="color:var(--muted-2)" href="{{ route('admin.dashboard') }}">Dashboard Admin</a>
+                    @else
+                        <a class="text-decoration-none" style="color:var(--muted-2)" href="{{ route('login') }}">Login Admin</a>
+                    @endif
                 </div>
             </div>
             <div class="col-6 col-lg-4">

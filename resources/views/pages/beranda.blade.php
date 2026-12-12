@@ -81,6 +81,36 @@
 
     <div class="rule"></div>
 
+    @if(isset($beritas) && $beritas->count() > 0)
+    <div class="py-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+            <h2 style="font-size:22px;letter-spacing:-.03em;line-height:1.2" class="mb-0">Berita terbaru dari Modul Berita</h2>
+            <a href="{{ route('berita.index') }}" class="text-decoration-none" style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;border-bottom:1.5px solid var(--ink);padding-bottom:2px">Semua berita →</a>
+        </div>
+        <div class="row g-3">
+            @foreach($beritas as $berita)
+            <div class="col-md-4">
+                <a href="{{ route('berita.show', $berita->slug) }}" class="text-decoration-none h-100 d-block">
+                    <article class="card h-100 overflow-hidden">
+                        <div style="aspect-ratio:16/10;background:#EDE8E0;overflow:hidden">
+                            <img src="{{ $berita->gambar_url }}" alt="{{ $berita->judul }}" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+                        </div>
+                        <div class="p-3">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="badge-kategori">{{ $berita->kategori }}</span>
+                                <span style="font-size:12px;color:var(--muted)">{{ $berita->created_at->format('d M Y') }}</span>
+                            </div>
+                            <h3 style="font-size:16px;line-height:1.3;letter-spacing:-.02em;font-weight:650" class="mb-0">{{ $berita->judul }}</h3>
+                        </div>
+                    </article>
+                </a>
+            </div>
+            @endforeach
+        </div>
+    </div>
+    <div class="rule"></div>
+    @endif
+
     <div class="d-flex flex-wrap justify-content-between align-items-center py-3 gap-2">
         <div style="font-size:13px;color:var(--muted-2)">Update fitur & tips jualan merchant — dirangkum singkat di Modul Berita.</div>
         <a href="{{ route('berita.index') }}" class="text-decoration-none" style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;border-bottom:1.5px solid var(--ink);padding-bottom:2px">Baca berita terbaru →</a>

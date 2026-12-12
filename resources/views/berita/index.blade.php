@@ -27,7 +27,7 @@
                 <a href="{{ route('berita.show', $item->slug) }}" class="text-decoration-none h-100 d-block">
                     <article class="card h-100 overflow-hidden">
                         <div style="aspect-ratio: 16/10; background:#EDE8E0; overflow:hidden">
-                            <img src="{{ asset('image/' . $item->gambar) }}" alt="{{ $item->judul }}" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+                            <img src="{{ $item->gambar_url }}" alt="{{ $item->judul }}" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
                         </div>
                         <div class="p-3 p-lg-4 d-flex flex-column">
                             <div class="d-flex align-items-center gap-2 mb-2">
